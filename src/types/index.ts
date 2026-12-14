@@ -1,4 +1,4 @@
-export type Locale = "en" | "es";
+export type Locale = "en" | "es" | "pt";
 
 export type Tour = {
   slug: string;

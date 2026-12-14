@@ -7,6 +7,7 @@ import { TOURS } from "@/data/tours";
 import { TourCard } from "@/components/tours/TourCard";
 import { FadeIn } from "@/components/ui/FadeIn";
 import type { Metadata } from "next";
+import { pickLocale } from "@/lib/pickLocale";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -15,13 +16,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const base = "https://cuscomasccatour.com";
   const isEs = locale === "es";
 
-  const title = isEs
-    ? "Tours en Cusco, Perú | Machu Picchu, Montaña de Colores, Valle Sagrado"
-    : "Tours in Cusco, Peru | Machu Picchu, Rainbow Mountain, Sacred Valley";
+  const title = pickLocale(locale, {
+    es: "Tours en Cusco, Perú | Machu Picchu, Montaña de Colores, Valle Sagrado",
+    en: "Tours in Cusco, Peru | Machu Picchu, Rainbow Mountain, Sacred Valley",
+    pt: "Tours em Cusco, Peru | Machu Picchu, Montanha Colorida, Vale Sagrado",
+  });
 
-  const description = isEs
-    ? "Descubre los mejores tours en Cusco: Machu Picchu, Montaña de Colores, Glaciar Quelccaya, Valle Sagrado y City Tour. Guías bilingües, transporte incluido. Desde $25 USD."
-    : "Discover the best tours in Cusco: Machu Picchu, Rainbow Mountain, Quelccaya Glacier, Sacred Valley and City Tour. Bilingual guides, transport included. From $25 USD.";
+  const description = pickLocale(locale, {
+    es: "Descubre los mejores tours en Cusco: Machu Picchu, Montaña de Colores, Glaciar Quelccaya, Valle Sagrado y City Tour. Guías bilingües, transporte incluido. Desde $25 USD.",
+    en: "Discover the best tours in Cusco: Machu Picchu, Rainbow Mountain, Quelccaya Glacier, Sacred Valley and City Tour. Bilingual guides, transport included. From $25 USD.",
+    pt: "Descubra os melhores tours em Cusco: Machu Picchu, Montanha Colorida, Geleira Quelccaya, Vale Sagrado e City Tour. Guias bilíngues, transporte incluído. A partir de $25 USD.",
+  });
 
   const keywords = isEs
     ? [
@@ -58,13 +63,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         es: `${base}/es/tours`,
         en: `${base}/en/tours`,
+        pt: `${base}/pt/tours`,
         "x-default": `${base}/es/tours`,
       },
     },
     openGraph: {
       type: "website",
-      locale: isEs ? "es_PE" : "en_US",
-      alternateLocale: isEs ? "en_US" : "es_PE",
+      locale: pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" }),
+      alternateLocale: ["es_PE", "en_US", "pt_BR"].filter((l) => l !== pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" })),
       url: `${base}/${locale}/tours`,
       siteName: "Mascca Tours Cusco",
       title,
@@ -74,9 +80,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: `${base}/og-image.jpg`,
           width: 1200,
           height: 630,
-          alt: isEs
-            ? "Tours en Cusco Perú — Mascca Tours"
-            : "Tours in Cusco Peru — Mascca Tours",
+          alt: pickLocale(locale, {
+            es: "Tours en Cusco Perú — Mascca Tours",
+            en: "Tours in Cusco Peru — Mascca Tours",
+            pt: "Tours em Cusco, Peru — Mascca Tours",
+          }),
         },
       ],
     },
@@ -98,7 +106,6 @@ export default async function ToursPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("tours");
-  const isEs = locale === "es";
   const base = "https://cuscomasccatour.com";
 
   let tours = await getTours();
@@ -112,13 +119,13 @@ export default async function ToursPage({ params }: Props) {
       {
         "@type": "ListItem",
         position: 1,
-        name: isEs ? "Inicio" : "Home",
+        name: pickLocale(locale, { es: "Inicio", en: "Home", pt: "Início" }),
         item: `${base}/${locale}`,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: isEs ? "Tours en Cusco" : "Tours in Cusco",
+        name: pickLocale(locale, { es: "Tours en Cusco", en: "Tours in Cusco", pt: "Tours em Cusco" }),
         item: `${base}/${locale}/tours`,
       },
     ],
@@ -128,10 +135,12 @@ export default async function ToursPage({ params }: Props) {
   const toursListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: isEs ? "Tours en Cusco, Perú" : "Tours in Cusco, Peru",
-    description: isEs
-      ? "Lista de tours disponibles en Cusco con Mascca Tours"
-      : "List of available tours in Cusco with Mascca Tours",
+    name: pickLocale(locale, { es: "Tours en Cusco, Perú", en: "Tours in Cusco, Peru", pt: "Tours em Cusco, Peru" }),
+    description: pickLocale(locale, {
+      es: "Lista de tours disponibles en Cusco con Mascca Tours",
+      en: "List of available tours in Cusco with Mascca Tours",
+      pt: "Lista de tours disponíveis em Cusco com a Mascca Tours",
+    }),
     numberOfItems: tours.length,
     itemListElement: tours.map((tour: any, i: number) => ({
       "@type": "ListItem",
@@ -157,10 +166,10 @@ export default async function ToursPage({ params }: Props) {
         <FadeIn>
           {/* Eyebrow */}
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-jungle-500">
-            {isEs ? "Cusco, Perú" : "Cusco, Peru"}
+            {pickLocale(locale, { es: "Cusco, Perú", en: "Cusco, Peru", pt: "Cusco, Peru" })}
           </p>
           <h1 className="font-display text-4xl font-bold text-jungle-800 md:text-5xl">
-            {isEs ? "Tours en Cusco" : "Tours in Cusco"}
+            {pickLocale(locale, { es: "Tours en Cusco", en: "Tours in Cusco", pt: "Tours em Cusco" })}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-earth-700">{t("pageDesc")}</p>
         </FadeIn>

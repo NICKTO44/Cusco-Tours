@@ -1,0 +1,335 @@
+{
+  "metadata": {
+    "title": "Cusco Mascca Tours | Agência de Tours e Transporte Privado em Cusco, Peru",
+    "description": "Agência de turismo em Cusco, Peru: Machu Picchu, Montanha Colorida, Vale Sagrado, Geleira Quelccaya e táxi VIP do aeroporto. Guias bilíngues, frota própria. Melhor tarifa garantida. Reservas 24/7."
+  },
+  "nav": {
+    "tours": "Tours",
+    "mobility": "Transporte",
+    "gallery": "Galeria",
+    "faq": "Perguntas",
+    "contact": "Contato",
+    "book": "Reservar",
+    "tips": "Dicas de Machu Picchu",
+    "reservations": "Reservas"
+  },
+  "footer": {
+    "tagline": "Melhor tarifa garantida · Sem taxas ocultas · Reservas 24/7",
+    "rights": "Todos os direitos reservados.",
+    "follow": "Siga-nos",
+    "whatsapp": "WhatsApp"
+  },
+  "hero": {
+    "title": "Descubra a Magia de Cusco",
+    "subtitle": "Tours e Transporte Privado — 24/7",
+    "slogan": "Melhor tarifa garantida | Sem taxas ocultas | Reservas 24/7",
+    "ctaTours": "Ver tours",
+    "ctaWhatsapp": "WhatsApp",
+    "eyebrow": "Agência de tours e transporte privado · Cusco, Peru",
+    "ariaLabel": "Seção principal — Mascca Tours Cusco, agência de tours e transporte privado",
+    "videoTitle": "Tours em Cusco, Peru — Machu Picchu, Montanha Colorida, Vale Sagrado",
+    "imageAlt": "Vista de Machu Picchu desde a Porta do Sol — Tours em Cusco, Peru com a Mascca Tours",
+    "ctaToursAria": "Ver todos os tours disponíveis em Cusco",
+    "ctaWhatsappAria": "Falar com a Mascca Tours pelo WhatsApp para planejar sua viagem a Cusco"
+  },
+  "sections": {
+    "featuredTours": "Tours em destaque em Cusco",
+    "featuredToursDesc": "Experiências selecionadas, com preços transparentes e guias especialistas.",
+    "privateMobility": "Transporte privado",
+    "privateMobilityDesc": "Veículos modernos e motoristas profissionais — seu horário, sua rota.",
+    "whyUs": "Por que viajar conosco",
+    "gallery": "Galeria",
+    "galleryDesc": "Momentos de Cusco, do Vale Sagrado e muito mais.",
+    "testimonials": "O que dizem os viajantes",
+    "faq": "Perguntas frequentes",
+    "finalCta": "Pronto para a sua aventura?",
+    "finalCtaDesc": "Fale conosco pelo WhatsApp — respondemos rápido e personalizamos cada viagem.",
+    "viewAllTours": "Ver todos os tours",
+    "viewGallery": "Galeria completa",
+    "viewFaq": "Mais perguntas",
+    "featuredToursEyebrow": "Tours em Cusco, Peru",
+    "viewAllToursAria": "Ver todos os tours disponíveis em Cusco e arredores"
+  },
+  "why": {
+    "fleet": { "title": "Frota própria", "desc": "Veículos que nós mesmos mantemos e operamos, para viagens pontuais e seguras." },
+    "guides": { "title": "Guias locais", "desc": "Cusquenhos apaixonados que dão vida à história e à cultura." },
+    "support": { "title": "Atendimento 24/7", "desc": "Assistência antes e durante a sua viagem, sempre que precisar." },
+    "value": { "title": "Preço justo", "desc": "Tarifas claras e sem taxas ocultas — um valor em que você pode confiar." }
+  },
+  "mobility": {
+    "title": "Táxi do Aeroporto e Transporte Privado em Cusco",
+    "pageTitle": "TÁXI AEROPORTO DE CUSCO | TRANSFERS PRIVATIVOS E TRANSPORTE TURÍSTICO",
+    "intro": "Traslados do aeroporto, estações e rotas longas pela região.",
+    "badge": "Frota própria",
+    "routesTitle": "Rotas e tarifas",
+    "consult": "Preço sob consulta",
+    "fromUsd": "A partir de {amount} USD",
+    "vehicleColumn": "Veículo",
+    "priceUsd": "Preço (USD)",
+    "capacitySummary": "{passengers} passageiros · {luggage} malas",
+    "ctaWhatsapp": "Reservar pelo WhatsApp",
+    "ctaReserve": "Reservar e pagar online",
+    "vehicles": {
+      "geely-shaniao": { "short": "Geely", "name": "Geely Shaniao" },
+      "staria-sbc": { "short": "Staria", "name": "Staria (SBC)" },
+      "renault-master": { "short": "Renault", "name": "Renault Master" },
+      "sprinter": { "short": "Sprinter", "name": "Sprinter" }
+    },
+    "routes": {
+      "airport-hotel-cusco": { "name": "Aeroporto ↔ Hotel em Cusco", "desc": "Traslado direto entre o aeroporto e sua hospedagem em Cusco." },
+      "airport-poroy": { "name": "Aeroporto ↔ Estação Poroy", "desc": "Conexão com os trens para Machu Picchu (estação Poroy)." },
+      "airport-ollantaytambo": { "name": "Aeroporto ↔ Ollantaytambo", "desc": "Traslado ao coração do Vale Sagrado." },
+      "city-tour-5h": { "name": "City tour 5h", "desc": "Circuito urbano pelos principais pontos de Cusco." },
+      "city-tour-pisac-9h": { "name": "City tour + Pisac 9h", "desc": "Dia combinado: cidade imperial e o mercado arqueológico de Pisac." },
+      "laguna-humantay": { "name": "Lagoa Humantay", "desc": "Transporte privado para esta excursão de alta altitude." },
+      "puente-qeswachaka-4-lagos": { "name": "Ponte Q'eswachaka + 4 lagoas", "desc": "Rota até a ponte de cordas e o circuito das lagoas." },
+      "maras-moray-ruta-movilidad": { "name": "Maras Moray Salineiras", "desc": "Traslado privado aos terraços circulares e às salinas." }
+    }
+  },
+  "tours": {
+    "pageTitle": "Nossos tours",
+    "pageDesc": "Explore Cusco e seus ícones com guias bilíngues e transporte confortável.",
+    "from": "A partir de",
+    "pricePerPersonGroup": "por pessoa (grupo)",
+    "hours": "{count} horas",
+    "fullDay": "Dia inteiro",
+    "includes": "Inclui",
+    "detail": "Detalhes do tour",
+    "notFound": "Tour não encontrado",
+    "items": {
+      "machu-picchu-full-day": {
+        "name": "Machu Picchu Full Day",
+        "short": "A cidadela em um dia inesquecível.",
+        "includes": "Transporte, guia, ingressos conforme o roteiro",
+        "long": "Viaje a uma das Novas Maravilhas do Mundo com logística coordenada, guia experiente e tempo para aproveitar a paisagem."
+      },
+      "city-tour-cusco": {
+        "name": "City Tour Cusco",
+        "short": "Templos, praças e história viva.",
+        "includes": "Transporte, guia",
+        "long": "Conheça Sacsayhuamán, o Qorikancha e as ruas vibrantes da capital imperial."
+      },
+      "montana-de-colores": {
+        "name": "Montanha Colorida",
+        "short": "Vinicunca a céu aberto.",
+        "includes": "Transporte, guia",
+        "long": "Saída cedo, dicas de aclimatação e acompanhamento do guia em uma caminhada de alta altitude até a montanha colorida."
+      },
+      "maras-moray-minas-de-sal": {
+        "name": "Maras Moray Salineiras",
+        "short": "Terraços circulares e salinas ancestrais.",
+        "includes": "Transporte, guia",
+        "long": "Visite o laboratório agrícola de Moray e as salinas de Maras, com tempo para fotos e cultura local."
+      },
+      "valle-sur": {
+        "name": "Vale Sul",
+        "short": "Tipón, Pikillacta e Andahuaylillas.",
+        "includes": "Transporte, guia",
+        "long": "Um circuito pelo vale sul: a hidráulica inca, a pré-inca Pikillacta e a \"Capela Sistina das Américas\"."
+      },
+      "valle-sagrado-vip": {
+        "name": "Vale Sagrado VIP",
+        "short": "Uma experiência premium no Vale Sagrado.",
+        "includes": "Transporte, guia, serviço VIP",
+        "long": "O Vale Sagrado com foco VIP: conforto, ritmo flexível e os melhores mirantes e sítios conforme os seus interesses."
+      }
+    }
+  },
+  "galleryPage": {
+    "title": "Galeria",
+    "subtitle": "Cusco, Machu Picchu e o Vale Sagrado pelas nossas lentes."
+  },
+  "galleryAlt": {
+    "mp": "Ruínas de Machu Picchu",
+    "cusco": "Ruas históricas de Cusco",
+    "valley": "Paisagem do Vale Sagrado",
+    "mountains": "Montanhas andinas",
+    "lake": "Lago Titicaca",
+    "llamas": "Lhamas nos Andes"
+  },
+  "tips": {
+    "title": "Dicas de Machu Picchu",
+    "subtitle": "Conselhos práticos para uma visita tranquila.",
+    "items": {
+      "tickets": { "title": "Compre os ingressos com antecedência", "body": "Os ingressos esgotam — reserve com semanas de antecedência na alta temporada." },
+      "hydrate": { "title": "Hidrate-se e aclimate-se", "body": "Passe 1–2 dias em Cusco antes de caminhadas intensas; beba água com frequência." },
+      "layers": { "title": "Vista-se em camadas", "body": "O clima na montanha muda rápido — sol, vento e chuva no mesmo dia." },
+      "cash": { "title": "Leve dinheiro trocado", "body": "Alguns povoados e banheiros só aceitam soles em dinheiro." }
+    }
+  },
+  "faqPage": {
+    "title": "Perguntas frequentes",
+    "subtitle": "Respostas antes de fazer as malas.",
+    "ctaTitle": "Não encontrou a sua resposta?",
+    "ctaSubtitle": "Escreva para nós e respondemos em minutos, todos os dias das 6h às 22h.",
+    "ctaWhatsapp": "Falar pelo WhatsApp",
+    "ctaBook": "Reservar agora"
+  },
+  "faq": {
+    "categories": {
+      "logistics": "Traslados e logística",
+      "tours": "Tours e experiências",
+      "booking": "Reservas e pagamentos",
+      "health": "Altitude e saúde",
+      "trust": "Confiança e garantias"
+    },
+    "q1": {
+      "category": "logistics",
+      "q": "Vocês buscam no aeroporto?",
+      "a": "Sim. Estaremos esperando por você no saguão de desembarque do Aeroporto Alejandro Velasco Astete com uma placa com o seu nome. O traslado é em veículo privado — sem compartilhar e sem paradas. Se o seu voo atrasar, não tem problema: acompanhamos os voos em tempo real e nos ajustamos sem custo adicional."
+    },
+    "q2": {
+      "category": "logistics",
+      "q": "Que tipos de veículos vocês têm disponíveis?",
+      "a": "Temos uma frota variada para grupos de qualquer tamanho: desde carros particulares para 1–3 pessoas até vans e micro-ônibus com capacidade para até 20 passageiros. Seja em casal, em família, com amigos ou em equipe de trabalho — temos o veículo certo. Escreva para nós e confirmamos a disponibilidade conforme o tamanho do seu grupo."
+    },
+    "q3": {
+      "category": "logistics",
+      "q": "Vocês fazem traslados entre cidades, como Cusco a Puno?",
+      "a": "Sim, oferecemos transporte privado entre Cusco, Puno, Ollantaytambo, Águas Calientes e outros destinos do circuito sul andino. Também organizamos o traslado ao aeroporto para o seu voo de volta, no horário exato que você precisar."
+    },
+    "q4": {
+      "category": "tours",
+      "q": "Quais tours vocês oferecem em Cusco?",
+      "a": "Oferecemos todo tipo de tours em Cusco e na região: city tour pelo centro histórico, tour pelo Vale Sagrado dos Incas, excursão a Machu Picchu e tours a Chinchero, Pisac, Moray e Maras, entre outros. Também criamos tours totalmente personalizados conforme os seus interesses e o tempo disponível. Conte-nos o que você tem em mente e nós organizamos."
+    },
+    "q5": {
+      "category": "tours",
+      "q": "Vocês podem organizar o meu tour completo a Machu Picchu?",
+      "a": "Sim. Cuidamos de tudo: transporte de Cusco a Ollantaytambo, trem até Águas Calientes, entrada na cidadela e guia credenciado. Os ingressos para Machu Picchu são limitados e esgotam rápido — recomendamos reservar com pelo menos uma semana de antecedência. Fale conosco e montamos o pacote completo."
+    },
+    "q6": {
+      "category": "tours",
+      "q": "Os tours são privados ou compartilhados?",
+      "a": "Todos os nossos serviços são totalmente privados. Você não vai dividir veículo nem guia com ninguém de fora do seu grupo. Assim adaptamos o ritmo, as paradas e os horários exatamente ao que você precisa, sem depender do roteiro fixo de um grupo."
+    },
+    "q7": {
+      "category": "tours",
+      "q": "Os guias falam inglês?",
+      "a": "Sim, nossos guias são bilíngues em espanhol e inglês. Para grupos que precisam de outros idiomas, podemos organizar com antecedência. Sempre confirmamos o seu guia antes do tour para que você possa tirar dúvidas com antecedência."
+    },
+    "q8": {
+      "category": "booking",
+      "q": "Como posso reservar?",
+      "a": "Você pode reservar diretamente no nosso site pelo formulário de reservas, ou escrever para nós no WhatsApp se preferir conversar sobre os detalhes antes de confirmar. No WhatsApp atendemos todos os dias das 6h às 22h e podemos ajudar a montar o pacote ideal para o seu roteiro."
+    },
+    "q9": {
+      "category": "booking",
+      "q": "Como funcionam os pagamentos?",
+      "a": "No site, os pagamentos são processados com segurança pelo PayPal. Se você reservar pelo WhatsApp, aceitamos qualquer forma de pagamento: transferência bancária, Wise, dinheiro em soles ou dólares no início do serviço, ou o que for melhor para você. Sem acréscimos em nenhuma forma de pagamento."
+    },
+    "q10": {
+      "category": "booking",
+      "q": "Posso cancelar ou remarcar?",
+      "a": "Sim. Cancelamentos feitos com mais de 48 horas de antecedência têm reembolso total. Para cancelamentos posteriores, analisamos cada caso individualmente — entendemos que os planos de viagem podem mudar. A remarcação está sempre disponível sem custo adicional, sujeita à disponibilidade."
+    },
+    "q11": {
+      "category": "health",
+      "q": "O que fazer se eu sentir o mal da altitude?",
+      "a": "Cusco fica a 3.400 metros acima do nível do mar, e algum cansaço ou dor de cabeça no primeiro dia é completamente normal. Recomendamos chegar um dia antes de qualquer atividade intensa, manter-se bem hidratado, evitar refeições pesadas e tomar chá de coca. Nossos guias conhecem os sintomas e estão preparados para ajudar se você se sentir mal durante o tour."
+    },
+    "q12": {
+      "category": "health",
+      "q": "Existe alguma restrição médica para os tours?",
+      "a": "A maioria dos nossos tours não exige preparo físico especial. Se você tem pressão alta, problemas cardíacos ou respiratórios, recomendamos consultar o seu médico antes de viajar para a altitude. Conte-nos a sua situação ao reservar e montaremos um roteiro adequado para você."
+    },
+    "q13": {
+      "category": "trust",
+      "q": "A Mascca Tours é registrada oficialmente?",
+      "a": "Sim. Somos uma empresa formalmente registrada no Peru, com RUC (registro fiscal) ativo e guias credenciados pelo Ministério de Comércio Exterior e Turismo (MINCETUR). Você pode solicitar os nossos dados de registro a qualquer momento."
+    },
+    "q14": {
+      "category": "trust",
+      "q": "O que acontece se algo der errado durante o tour?",
+      "a": "Nossa linha de atendimento funciona todos os dias das 6h às 22h. Se surgir qualquer imprevisto — clima, problema no veículo, emergência, mudança de planos — entraremos em contato imediatamente e encontraremos a melhor solução. A sua tranquilidade faz parte do serviço."
+    }
+  },
+  "testimonials": {
+    "t1": { "name": "Emma, Reino Unido", "text": "Um dia perfeito em Machu Picchu — motorista pontual, guia muito bem informado e vistas incríveis." },
+    "t2": { "name": "Carlos, México", "text": "O Vale Sagrado VIP superou as expectativas — conforto, ótimo ritmo e um guia excelente." },
+    "t3": { "name": "Sophie, Canadá", "text": "O traslado do aeroporto e o city tour foram impecáveis — recomendo muito a Mascca." }
+  },
+  "contact": {
+    "title": "Contato",
+    "subtitle": "Estamos aqui para planejar a sua aventura em Cusco. Escreva para masccatourscusco@gmail.com ou fale conosco pelo WhatsApp.",
+    "address": "Cusco, Peru",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Telefone / WhatsApp",
+    "hours": "Respondemos todos os dias, inclusive nos fins de semana.",
+    "mapTitle": "Encontre-nos em Cusco"
+  },
+  "reservations": {
+    "title": "Reservas",
+    "subtitle": "Escolha um tour ou um traslado privado, adicione os detalhes e pague com PayPal ou envie o resumo completo pelo WhatsApp com um toque.",
+    "whatsapp": "Enviar resumo pelo WhatsApp",
+    "formTitle": "Reservar e pagar online",
+    "stepLabel": "Passo {current} de {total}",
+    "back": "Voltar",
+    "next": "Próximo",
+    "fullName": "Nome completo",
+    "email": "E-mail",
+    "phone": "Telefone",
+    "service": "Tour ou serviço",
+    "selectService": "Selecione uma opção",
+    "date": "Data preferida",
+    "guests": "Número de pessoas",
+    "message": "Observações adicionais (opcional)",
+    "submit": "Continuar para o PayPal",
+    "turnstile": "Confirme que você é humano",
+    "successRedirect": "Após o pagamento, você será redirecionado para uma página de agradecimento.",
+    "step1Title": "Tipo de serviço",
+    "step2Title": "Detalhes do serviço",
+    "step3Title": "Contato e pagamento",
+    "pickTour": "Tour",
+    "pickMobility": "Transporte privado",
+    "selectTour": "Tour selecionado",
+    "tourDate": "Data do tour",
+    "adults": "Adultos",
+    "children": "Crianças",
+    "hotelPickup": "Hotel para buscar",
+    "pickupTimeApprox": "Horário aprox. de busca",
+    "tourNotes": "Pedido adicional",
+    "selectRoute": "Rota",
+    "vehiclePreferred": "Veículo preferido",
+    "passengers": "Passageiros",
+    "luggage": "Volumes de bagagem",
+    "mobilityDateTime": "Data e hora da busca",
+    "pickupPoint": "Local de busca",
+    "destinationPoint": "Destino",
+    "mobilityNotes": "Pedido adicional",
+    "summary": "Resumo",
+    "estimatedTotal": "Total estimado (USD)",
+    "perGroupNote": "Tours: por pessoa em grupo. Transporte: tarifa do veículo para a rota escolhida.",
+    "paypalHint": "O valor no PayPal corresponde ao total estimado das suas escolhas.",
+    "errors": {
+      "required": "Este campo é obrigatório",
+      "email": "Digite um e-mail válido",
+      "minGuests": "Pelo menos uma pessoa",
+      "minAdults": "Pelo menos um adulto",
+      "minPassengers": "Pelo menos um passageiro",
+      "turnstile": "Complete a verificação",
+      "selectServiceType": "Escolha tour ou transporte",
+      "selectVehicle": "Escolha um veículo"
+    }
+  },
+  "thanks": {
+    "title": "Obrigado!",
+    "body": "Recebemos o seu pedido de reserva. Nossa equipe confirmará os detalhes em breve.",
+    "cta": "Voltar ao início"
+  },
+  "common": {
+    "bookWhatsapp": "Reservar pelo WhatsApp",
+    "bookOnline": "Reservar e pagar online",
+    "learnMore": "Saiba mais",
+    "usd": "USD"
+  },
+  "whatsapp": {
+    "welcome": "Olá, Mascca Tours! Gostaria de planejar a minha viagem a Cusco.",
+    "reservation": "Olá, Mascca Tours! Gostaria de reservar:\n🗺️ Tour/serviço: {service}\n📅 Data preferida: \n👥 Número de pessoas: \n📝 Observações:"
+  },
+  "paypal": {
+    "pay": "Pagar com PayPal",
+    "disabled": "Configure NEXT_PUBLIC_PAYPAL_CLIENT_ID para ativar o PayPal.",
+    "clientNote": "Use chaves sandbox para testes."
+  }
+}

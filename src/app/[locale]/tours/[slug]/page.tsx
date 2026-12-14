@@ -12,6 +12,7 @@ import { TourJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import { QuickBookingWidget } from "@/components/tours/QuickBookingWidget";
 import { ParsedTourDescription } from "@/components/tours/parseTourDescription";
+import { pickLocale } from "@/lib/pickLocale";
 
 // Siempre revalidar — evita que Next.js cachee contenido de Sanity
 export const revalidate = 0;
@@ -29,15 +30,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations("tours");
   const name = tour.name ?? t(`items.${tour.slug}.name`);
   const descRaw =
-    tour.descriptionEn && locale === "en"
-      ? tour.descriptionEn
-      : tour.description ?? t(`items.${tour.slug}.long`);
+    pickLocale(locale, {
+      es: tour.description || null,
+      en: tour.descriptionEn || null,
+      pt: tour.descriptionPt || null,
+    }) ?? t(`items.${tour.slug}.long`);
 
   // Descripción enriquecida para SEO: añade precio y duración si caben
   const priceSnippet = tour.priceUsd
-    ? locale === "en"
-      ? ` From $${tour.priceUsd} USD per person.`
-      : ` Desde $${tour.priceUsd} USD por persona.`
+    ? pickLocale(locale, {
+        es: ` Desde $${tour.priceUsd} USD por persona.`,
+        en: ` From $${tour.priceUsd} USD per person.`,
+        pt: ` A partir de $${tour.priceUsd} USD por pessoa.`,
+      })
     : "";
   const desc = `${descRaw?.slice(0, 140)}${priceSnippet}`.slice(0, 160);
 
@@ -68,17 +73,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${name} | Mascca Tours Cusco`,
     description: desc,
-    keywords: locale === "en" ? keywordsEn : keywordsEs,
+    keywords: locale === "es" ? keywordsEs : keywordsEn,
     alternates: {
       canonical: `${base}/${locale}/tours/${slug}`,
       languages: {
         es: `${base}/es/tours/${slug}`,
         en: `${base}/en/tours/${slug}`,
+        pt: `${base}/pt/tours/${slug}`,
       },
     },
     openGraph: {
       type: "website",
-      locale: locale === "en" ? "en_US" : "es_PE",
+      locale: pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" }),
       url: `${base}/${locale}/tours/${slug}`,
       siteName: "Mascca Tours Cusco",
       title: `${name} | Mascca Tours Cusco`,
@@ -100,10 +106,10 @@ export async function generateStaticParams() {
   return allTours.map((t: any) => ({ slug: t.slug }));
 }
 
-const difficultyConfig: Record<string, { label: string; labelEn: string; classes: string }> = {
-  Facil:    { label: "Fácil",    labelEn: "Easy",     classes: "bg-emerald-100 text-emerald-800 border border-emerald-200" },
-  Moderado: { label: "Moderado", labelEn: "Moderate", classes: "bg-amber-100 text-amber-800 border border-amber-200" },
-  Dificil:  { label: "Difícil",  labelEn: "Hard",     classes: "bg-red-100 text-red-800 border border-red-200" },
+const difficultyConfig: Record<string, { label: string; labelEn: string; labelPt: string; classes: string }> = {
+  Facil:    { label: "Fácil",    labelEn: "Easy",     labelPt: "Fácil",     classes: "bg-emerald-100 text-emerald-800 border border-emerald-200" },
+  Moderado: { label: "Moderado", labelEn: "Moderate", labelPt: "Moderado", classes: "bg-amber-100 text-amber-800 border border-amber-200" },
+  Dificil:  { label: "Difícil",  labelEn: "Hard",     labelPt: "Difícil",     classes: "bg-red-100 text-red-800 border border-red-200" },
 };
 
 export default async function TourDetailPage({ params }: Props) {
@@ -121,20 +127,28 @@ export default async function TourDetailPage({ params }: Props) {
   const name = fromSanity ? tour.name : t(`items.${tour.slug}.name`);
 
   const longDesc = fromSanity
-    ? (locale === "en" ? tour.descriptionEn : tour.description) ?? ""
+    ? pickLocale(locale, {
+        es: tour.description || null,
+        en: tour.descriptionEn || null,
+        pt: tour.descriptionPt || null,
+      }) ?? ""
     : t(`items.${tour.slug}.long`);
 
   // Listas bilingues: usa la versión EN si existe, si no cae al ES
   const includesList: string[] = fromSanity
-    ? (locale === "en"
-        ? (tour.includesEn?.length ? tour.includesEn : tour.includes)
-        : tour.includes) ?? []
+    ? pickLocale<string[] | null>(locale, {
+        es: tour.includes ?? null,
+        en: tour.includesEn?.length ? tour.includesEn : null,
+        pt: tour.includesPt?.length ? tour.includesPt : null,
+      }) ?? []
     : t(`items.${tour.slug}.includes`).split(",").map((s: string) => s.trim());
 
   const notIncludesList: string[] = fromSanity
-    ? (locale === "en"
-        ? (tour.notIncludesEn?.length ? tour.notIncludesEn : tour.notIncludes)
-        : tour.notIncludes) ?? []
+    ? pickLocale<string[] | null>(locale, {
+        es: tour.notIncludes ?? null,
+        en: tour.notIncludesEn?.length ? tour.notIncludesEn : null,
+        pt: tour.notIncludesPt?.length ? tour.notIncludesPt : null,
+      }) ?? []
     : [];
 
   const duration = fromSanity
@@ -153,7 +167,7 @@ export default async function TourDetailPage({ params }: Props) {
   const difficulty = tour.difficulty ?? null;
   const diffConf = difficulty ? difficultyConfig[difficulty] : null;
   const diffLabel = diffConf
-    ? locale === "en" ? diffConf.labelEn : diffConf.label
+    ? pickLocale(locale, { es: diffConf.label, en: diffConf.labelEn, pt: diffConf.labelPt })
     : null;
 
   const descParagraphs = longDesc
@@ -272,7 +286,7 @@ export default async function TourDetailPage({ params }: Props) {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                       </svg>
                     </span>
-                    {locale === "en" ? "Not included" : "No incluye"}
+                    {pickLocale(locale, { es: "No incluye", en: "Not included", pt: "Não inclui" })}
                   </h2>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {notIncludesList.map((item: string, i: number) => (
@@ -293,7 +307,7 @@ export default async function TourDetailPage({ params }: Props) {
               <FadeIn delay={0.2}>
                 <section className="mb-10">
                   <h2 className="font-display text-xl font-semibold text-jungle-800 mb-4">
-                    {locale === "en" ? "Gallery" : "Galería"}
+                    {pickLocale(locale, { es: "Galería", en: "Gallery", pt: "Galeria" })}
                   </h2>
                   <GalleryLightbox images={gallery} tourName={name} />
                 </section>
@@ -319,7 +333,7 @@ export default async function TourDetailPage({ params }: Props) {
                   />
 
                   <p className="text-xs uppercase tracking-[0.18em] text-white/50 mb-2">
-                    {locale === "en" ? "Price per person" : "Precio por persona"}
+                    {pickLocale(locale, { es: "Precio por persona", en: "Price per person", pt: "Preço por pessoa" })}
                   </p>
 
                   <div className="flex items-end gap-2 mb-1">
@@ -346,7 +360,7 @@ export default async function TourDetailPage({ params }: Props) {
                       </span>
                       <div className="min-w-0">
                         <p className="text-[9px] font-semibold uppercase tracking-widest text-earth-400 truncate">
-                          {locale === "en" ? "Duration" : "Duración"}
+                          {pickLocale(locale, { es: "Duración", en: "Duration", pt: "Duração" })}
                         </p>
                         <p className="text-xs font-bold text-earth-900 mt-0.5 truncate">{duration}</p>
                       </div>
@@ -362,7 +376,7 @@ export default async function TourDetailPage({ params }: Props) {
                         </span>
                         <div className="min-w-0">
                           <p className="text-[9px] font-semibold uppercase tracking-widest text-earth-400 truncate">
-                            {locale === "en" ? "Difficulty" : "Dificultad"}
+                            {pickLocale(locale, { es: "Dificultad", en: "Difficulty", pt: "Dificuldade" })}
                           </p>
                           <p className="text-xs font-bold text-earth-900 mt-0.5 truncate">{diffLabel}</p>
                         </div>
@@ -379,11 +393,11 @@ export default async function TourDetailPage({ params }: Props) {
                         </span>
                         <div className="min-w-0">
                           <p className="text-[9px] font-semibold uppercase tracking-widest text-earth-400">
-                            {locale === "en" ? "Included" : "Incluido"}
+                            {pickLocale(locale, { es: "Incluido", en: "Included", pt: "Incluído" })}
                           </p>
                           <p className="text-xs font-bold text-earth-900 mt-0.5">
                             {includesList.length}{" "}
-                            {locale === "en" ? "services" : "servicios"}
+                            {pickLocale(locale, { es: "servicios", en: "services", pt: "serviços" })}
                           </p>
                         </div>
                       </div>

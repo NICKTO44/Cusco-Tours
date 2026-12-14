@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { GALLERY_IMAGES } from "@/data/gallery";
 import { getGallery } from "@/lib/queries";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { pickLocale } from "@/lib/pickLocale";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -14,12 +15,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const base = "https://cuscomasccatour.com";
   const isEs = locale === "es";
   return {
-    title: isEs
-      ? "Galería de Fotos — Cusco, Machu Picchu | Mascca Tours"
-      : "Photo Gallery — Cusco, Machu Picchu | Mascca Tours",
-    description: isEs
-      ? "Fotos reales de nuestros tours: Machu Picchu, Montaña de Colores, Valle Sagrado y Cusco. Descubre lo que te espera."
-      : "Real photos from our tours: Machu Picchu, Rainbow Mountain, Sacred Valley and Cusco. See what awaits you.",
+    title: pickLocale(locale, {
+      es: "Galería de Fotos — Cusco, Machu Picchu | Mascca Tours",
+      en: "Photo Gallery — Cusco, Machu Picchu | Mascca Tours",
+      pt: "Galeria de Fotos — Cusco, Machu Picchu | Mascca Tours",
+    }),
+    description: pickLocale(locale, {
+      es: "Fotos reales de nuestros tours: Machu Picchu, Montaña de Colores, Valle Sagrado y Cusco. Descubre lo que te espera.",
+      en: "Real photos from our tours: Machu Picchu, Rainbow Mountain, Sacred Valley and Cusco. See what awaits you.",
+      pt: "Fotos reais dos nossos tours: Machu Picchu, Montanha Colorida, Vale Sagrado e Cusco. Descubra o que espera por você.",
+    }),
     alternates: { canonical: `${base}/${locale}/galeria` },
   };
 }

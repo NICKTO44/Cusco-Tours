@@ -15,6 +15,11 @@ export const mobilitySchema = {
       type: 'string',
     },
     {
+      name: 'namePt',
+      title: 'Nombre de la ruta (Portugués)',
+      type: 'string',
+    },
+    {
       name: 'descEs',
       title: 'Descripción (Español)',
       type: 'text',
@@ -22,6 +27,11 @@ export const mobilitySchema = {
     {
       name: 'descEn',
       title: 'Descripción (Inglés)',
+      type: 'text',
+    },
+    {
+      name: 'descPt',
+      title: 'Descripción (Portugués)',
       type: 'text',
     },
     {

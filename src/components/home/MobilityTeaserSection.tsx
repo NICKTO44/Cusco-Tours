@@ -8,13 +8,14 @@ import {
   PRIVATE_ROUTES,
   getMinPriceForRoute,
 } from "@/data/mobility";
+import { pickLocale } from "@/lib/pickLocale";
 
 export function MobilityTeaserSection() {
   const t = useTranslations("mobility");
   const ts = useTranslations("sections");
   const locale = useLocale();
   const preview = PRIVATE_ROUTES.slice(0, 3);
-  const intro = locale === "en" ? MOBILITY_INTRO.en : MOBILITY_INTRO.es;
+  const intro = pickLocale(locale, MOBILITY_INTRO);
 
   return (
     <section className="pt-4 pb-16 md:pt-6 md:pb-24">
@@ -41,7 +42,7 @@ export function MobilityTeaserSection() {
               {ts("privateMobility")}
             </h2>
             <p className="mt-3 text-earth-700">{ts("privateMobilityDesc")}</p>
-            <p className="mt-4 text-sm leading-relaxed text-earth-600">{intro}</p>
+            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-earth-600">{intro}</p>
             <Link
               href="/movilidad-privada"
               className="mt-8 inline-flex rounded-full bg-jungle-600 px-8 py-3 font-semibold text-white shadow-lg shadow-jungle-600/25 transition hover:bg-jungle-700"

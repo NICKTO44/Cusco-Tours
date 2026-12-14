@@ -12,6 +12,7 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { getTours } from "@/lib/queries";
 import { TOURS } from "@/data/tours";
 import type { Metadata } from "next";
+import { pickLocale } from "@/lib/pickLocale";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -25,6 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const titleEn = "Cusco Mascca Tours | Tours & Private Transfer Agency in Cusco, Peru";
 
   const descEs = "Agencia de tours en Cusco: Machu Picchu, Montaña de Colores, Valle Sagrado, Glaciar Quelccaya y taxi VIP aeropuerto. Guías bilingües, flota propia. Mejor tarifa garantizada. Reservas 24/7.";
+  const titlePt = "Cusco Mascca Tours | Agência de Tours e Transporte Privado em Cusco, Peru";
+  const descPt = "Agência de turismo em Cusco, Peru: Machu Picchu, Montanha Colorida, Vale Sagrado, Geleira Quelccaya e táxi VIP do aeroporto. Guias bilíngues, frota própria. Melhor tarifa garantida. Reservas 24/7.";
   const descEn = "Tour agency in Cusco, Peru: Machu Picchu, Rainbow Mountain, Sacred Valley, Quelccaya Glacier & VIP airport taxi. Bilingual guides, private fleet. Best rates guaranteed. Book 24/7.";
 
   const keywordsEs = [
@@ -61,8 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "group tours Cusco",
   ];
 
-  const title = isEs ? titleEs : titleEn;
-  const description = isEs ? descEs : descEn;
+  const title = pickLocale(locale, { es: titleEs, en: titleEn, pt: titlePt });
+  const description = pickLocale(locale, { es: descEs, en: descEn, pt: descPt });
   const keywords = isEs ? keywordsEs : keywordsEn;
 
   return {
@@ -74,13 +77,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         es: `${base}/es`,
         en: `${base}/en`,
+        pt: `${base}/pt`,
         "x-default": `${base}/es`,
       },
     },
     openGraph: {
       type: "website",
-      locale: isEs ? "es_PE" : "en_US",
-      alternateLocale: isEs ? "en_US" : "es_PE",
+      locale: pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" }),
+      alternateLocale: ["es_PE", "en_US", "pt_BR"].filter((l) => l !== pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" })),
       url: canonical,
       siteName: "Cusco Mascca Tours",
       title,
@@ -90,9 +94,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: `${base}/og-image.jpg`,
           width: 1200,
           height: 630,
-          alt: isEs
-            ? "Mascca Tours Cusco — Agencia de tours y movilidad privada"
-            : "Mascca Tours Cusco — Tour agency and private transfers",
+          alt: pickLocale(locale, {
+            es: "Mascca Tours Cusco — Agencia de tours y movilidad privada",
+            en: "Mascca Tours Cusco — Tour agency and private transfers",
+            pt: "Mascca Tours Cusco — Agência de tours e transporte privado",
+          }),
         },
       ],
     },

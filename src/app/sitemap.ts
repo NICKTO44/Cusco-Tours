@@ -3,7 +3,7 @@ import { getTours } from "@/lib/queries";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://cuscomasccatour.com";
-  const locales = ["es", "en"];
+  const locales = ["es", "en", "pt"];
   const now = new Date();
 
   // Páginas estáticas
@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         languages: {
           es: `${base}/es${path}`,
           en: `${base}/en${path}`,
+          pt: `${base}/pt${path}`,
         },
       },
     }))
@@ -47,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             languages: {
               es: `${base}/es/tours/${tour.slug}`,
               en: `${base}/en/tours/${tour.slug}`,
+              pt: `${base}/pt/tours/${tour.slug}`,
             },
           },
         }))

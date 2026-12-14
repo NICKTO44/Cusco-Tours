@@ -38,6 +38,11 @@ export const tourSchema = {
       type: 'text',
     },
     {
+      name: 'descriptionPt',
+      title: 'Descripcion en Portugues',
+      type: 'text',
+    },
+    {
       name: 'includes',
       title: 'Que incluye (Español)',
       type: 'array',
@@ -50,6 +55,12 @@ export const tourSchema = {
       of: [{ type: 'string' }],
     },
     {
+      name: 'includesPt',
+      title: 'Que incluye (Português)',
+      type: 'array',
+      of: [{ type: 'string' }],
+    },
+    {
       name: 'notIncludes',
       title: 'Que NO incluye (Español)',
       type: 'array',
@@ -58,6 +69,12 @@ export const tourSchema = {
     {
       name: 'notIncludesEn',
       title: 'Que NO incluye (English)',
+      type: 'array',
+      of: [{ type: 'string' }],
+    },
+    {
+      name: 'notIncludesPt',
+      title: 'Que NO incluye (Português)',
       type: 'array',
       of: [{ type: 'string' }],
     },

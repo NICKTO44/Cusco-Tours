@@ -9,6 +9,7 @@ import { getTours, getMobilityRoutes } from "@/lib/queries";
 import { TOURS } from "@/data/tours";
 import { PRIVATE_ROUTES } from "@/data/mobility";
 import type { Metadata } from "next";
+import { pickLocale } from "@/lib/pickLocale";
 
 
 type Props = { params: Promise<{ locale: string }> };
@@ -17,10 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const base = "https://cuscomasccatour.com";
   const isEs = locale === "es";
   return {
-    title: isEs ? "Reservas Online | Cusco Mascca Tours" : "Book Online | Cusco Mascca Tours",
-    description: isEs
-      ? "Reserva tu tour o movilidad privada en Cusco. Paga con PayPal o confirma por WhatsApp. Proceso rápido, seguro y sin cargos ocultos."
-      : "Book your Cusco tour or private transfer online. Pay with PayPal or confirm via WhatsApp. Fast, secure, no hidden fees.",
+    title: pickLocale(locale, { es: "Reservas Online | Cusco Mascca Tours", en: "Book Online | Cusco Mascca Tours", pt: "Reservas Online | Cusco Mascca Tours" }),
+    description: pickLocale(locale, {
+      es: "Reserva tu tour o movilidad privada en Cusco. Paga con PayPal o confirma por WhatsApp. Proceso rápido, seguro y sin cargos ocultos.",
+      en: "Book your Cusco tour or private transfer online. Pay with PayPal or confirm via WhatsApp. Fast, secure, no hidden fees.",
+      pt: "Reserve seu tour ou transporte privado em Cusco. Pague com PayPal ou confirme pelo WhatsApp. Rápido, seguro e sem taxas ocultas.",
+    }),
     alternates: { canonical: `${base}/${locale}/reservas` },
   };
 }

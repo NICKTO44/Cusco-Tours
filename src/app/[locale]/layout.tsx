@@ -11,6 +11,7 @@ import { SocialSidebar } from "@/components/layout/SocialSidebar";
 import { HtmlLang } from "@/components/layout/HtmlLang";
 import { JsonLd } from "@/components/JsonLd";
 import ElfsightPopup from "@/components/integrations/ElfsightPopup";
+import { pickLocale } from "@/lib/pickLocale";
 
 type Props = {
   children: React.ReactNode;
@@ -48,11 +49,11 @@ export async function generateMetadata({
       : ["Cusco tours", "Machu Picchu tour Peru", "Rainbow Mountain", "Cusco airport taxi", "private transfer Cusco", "travel agency Cusco Peru"],
     alternates: {
       canonical: base,
-      languages: { es: `${base}/es`, en: `${base}/en` },
+      languages: { es: `${base}/es`, en: `${base}/en`, pt: `${base}/pt` },
     },
     openGraph: {
       type: "website",
-      locale: locale === "es" ? "es_PE" : "en_US",
+      locale: pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" }),
       url: base,
       siteName: "Cusco Mascca Tours",
       title: messages.metadata.title,
@@ -71,7 +72,7 @@ export async function generateMetadata({
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
-  if (!routing.locales.includes(locale as "en" | "es")) {
+  if (!routing.locales.includes(locale as "en" | "es" | "pt")) {
     notFound();
   }
 

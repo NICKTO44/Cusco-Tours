@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { getTourTotalUsd } from "@/lib/pricing";
 import { whatsappHref, SITE } from "@/data/site";
+import { pickLocale } from "@/lib/pickLocale";
 
 type Props = {
   tourSlug: string;
@@ -35,7 +36,6 @@ export function QuickBookingWidget({ tourSlug, tourName, priceUsd, locale }: Pro
   );
 
   const today = new Date().toISOString().split("T")[0];
-  const isEs = locale !== "en";
 
   const goToCheckout = () => {
     const params = new URLSearchParams({
@@ -57,7 +57,7 @@ export function QuickBookingWidget({ tourSlug, tourName, priceUsd, locale }: Pro
       `${t("pickupTimeApprox")}: ${time || "—"}`,
       `${t("adults")}: ${adults} · ${t("children")}: ${children}`,
       `${t("hotelPickup")}: ${hotel || "—"}`,
-      `${isEs ? "Total estimado" : "Estimated total"}: ${total != null ? `$${total} USD` : "—"}`,
+      `${pickLocale(locale, { es: "Total estimado", en: "Estimated total", pt: "Total estimado" })}: ${total != null ? `$${total} USD` : "—"}`,
     ];
     window.open(whatsappHref(lines.join("\n")), "_blank", "noopener,noreferrer");
   };
@@ -152,7 +152,7 @@ export function QuickBookingWidget({ tourSlug, tourName, priceUsd, locale }: Pro
           type="text"
           value={hotel}
           onChange={(e) => setHotel(e.target.value)}
-          placeholder={isEs ? "Escriba el nombre de su hotel" : "Enter your hotel name"}
+          placeholder={pickLocale(locale, { es: "Escriba el nombre de su hotel", en: "Enter your hotel name", pt: "Digite o nome do seu hotel" })}
           className={inputClasses}
         />
       </div>
@@ -160,7 +160,7 @@ export function QuickBookingWidget({ tourSlug, tourName, priceUsd, locale }: Pro
       {/* Caja de total — más discreta */}
       <div className="rounded-lg border border-gold-200 bg-gold-50/60 px-4 py-2.5 flex items-center justify-between">
         <p className="text-[10px] font-bold uppercase tracking-widest text-earth-500">
-          {isEs ? "Total a pagar" : "Total to pay"}
+          {pickLocale(locale, { es: "Total a pagar", en: "Total to pay", pt: "Total a pagar" })}
         </p>
         <p className="font-display text-lg font-bold text-earth-900">
           ${total ?? 0}

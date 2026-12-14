@@ -2,6 +2,7 @@ export const revalidate = 60
 
 import { setRequestLocale } from "next-intl/server";
 import { getLocale, getTranslations } from "next-intl/server";
+import { pickLocale } from "@/lib/pickLocale";
 import {
   MOBILITY_INTRO,
   PRIVATE_ROUTES,
@@ -20,10 +21,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const base = "https://cuscomasccatour.com";
   const isEs = locale === "es";
   return {
-    title: isEs ? "Taxi VIP y Movilidad Privada en Cusco | Mascca Tours" : "VIP Taxi & Private Transfer Cusco | Mascca Tours",
-    description: isEs
-      ? "Servicio de taxi VIP y movilidad privada en Cusco: aeropuerto, Valle Sagrado, Ollantaytambo y más. Flota propia, 24/7, sin cargos ocultos."
-      : "VIP taxi and private transfers in Cusco: airport, Sacred Valley, Ollantaytambo and more. Own fleet, 24/7, no hidden fees.",
+    title: pickLocale(locale, {
+      es: "Taxi VIP y Movilidad Privada en Cusco | Mascca Tours",
+      en: "VIP Taxi & Private Transfer Cusco | Mascca Tours",
+      pt: "Táxi VIP e Transporte Privado em Cusco | Mascca Tours",
+    }),
+    description: pickLocale(locale, {
+      es: "Servicio de taxi VIP y movilidad privada en Cusco: aeropuerto, Valle Sagrado, Ollantaytambo y más. Flota propia, 24/7, sin cargos ocultos.",
+      en: "VIP taxi and private transfers in Cusco: airport, Sacred Valley, Ollantaytambo and more. Own fleet, 24/7, no hidden fees.",
+      pt: "Táxi VIP e traslados privados em Cusco: aeroporto, Vale Sagrado, Ollantaytambo e mais. Frota própria, 24/7, sem taxas ocultas.",
+    }),
     alternates: { canonical: `${base}/${locale}/movilidad-privada` },
   };
 }
@@ -32,26 +39,89 @@ export default async function MobilityPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("mobility");
   const activeLocale = await getLocale();
-  const intro = activeLocale === "en" ? MOBILITY_INTRO.en : MOBILITY_INTRO.es;
+  const intro = pickLocale(activeLocale, MOBILITY_INTRO);
+  // "TÍTULO PRINCIPAL | SUBTÍTULO" → dos líneas con distinto peso visual
+  const [titleMain, titleSub] = t("pageTitle").split("|").map((part) => part.trim());
+  // Párrafos del cliente: 1) frase destacada, 2) entrada, 3+) detalle y cierre
+  const [tagline, lead, ...details] = intro.split("\n\n");
 
   const sanityRoutes = await getMobilityRoutes();
   const useSanity = sanityRoutes && sanityRoutes.length > 0;
 
   return (
-    <div className="bg-earth-50 py-14 md:py-20">
-      <div className="mx-auto max-w-4xl px-4">
+    <div className="bg-earth-50 py-10 md:py-14">
+      <div className="mx-auto max-w-6xl px-4">
         <FadeIn>
-          <span className="inline-block rounded-full bg-jungle-600/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-jungle-700">
-            {t("badge")}
-          </span>
-          <h1 className="mt-4 font-display text-4xl font-bold text-jungle-800 md:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-earth-700">{intro}</p>
+          <section>
+            {/* Encabezado centrado */}
+            <div className="mx-auto max-w-5xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full bg-jungle-600/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-jungle-600">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold-500" aria-hidden="true" />
+                {t("badge")}
+              </span>
+
+              <h1 className="mt-4 font-display font-bold leading-[1.08] text-jungle-700">
+                <span className="block text-4xl sm:text-5xl lg:text-[3.6rem]">{titleMain}</span>
+                {titleSub && (
+                  <span className="mt-3 block font-sans text-sm font-semibold uppercase tracking-[0.2em] text-gold-600 sm:text-base">
+                    {titleSub}
+                  </span>
+                )}
+              </h1>
+
+              {tagline && (
+                <p className="mt-6 flex items-center justify-center gap-3 text-sm font-semibold uppercase tracking-wider text-jungle-600 sm:text-base">
+                  <span className="hidden h-px w-10 bg-gold-500 sm:block" aria-hidden="true" />
+                  <span>{tagline}</span>
+                  <span className="hidden h-px w-10 bg-gold-500 sm:block" aria-hidden="true" />
+                </p>
+              )}
+
+              {lead && (
+                <p className="mx-auto mt-4 max-w-4xl text-lg leading-relaxed text-earth-700">{lead}</p>
+              )}
+
+              <BookingButtons serviceLabel={t("title")} className="mt-6 sm:justify-center" />
+            </div>
+
+            {/* Flota completa (sin recortar) + resto de la descripción */}
+            <div className="mt-10 overflow-hidden rounded-3xl border border-earth-200 bg-white shadow-xl shadow-earth-900/5">
+              <div className="px-4 pt-8 sm:px-10 sm:pt-10">
+                <img
+                  src="/cars.jpg"
+                  alt={`${t("badge")} — Cusco Mascca Tours`}
+                  width={1550}
+                  height={328}
+                  className="h-auto w-full [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+                />
+              </div>
+              {details.length > 0 && (
+                <div className="mt-6 grid gap-6 border-t border-earth-100 p-6 sm:p-10 md:grid-cols-2 md:items-center md:gap-10">
+                  {details.map((paragraph, i) => (
+                    <p
+                      key={i}
+                      className={
+                        i === details.length - 1 && details.length > 1
+                          ? "border-l-4 border-gold-500 pl-5 font-display text-xl italic leading-snug text-jungle-700"
+                          : "text-lg leading-relaxed text-earth-700"
+                      }
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
         </FadeIn>
 
+        {/* Título de la flota */}
+        <h2 className="mt-16 font-display text-2xl font-bold text-jungle-700 md:text-3xl">
+          {t("badge")}
+        </h2>
+
      {/* FLOTA DE VEHÍCULOS */}
-<div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+<div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
   {[
     { src: "/auto1.jpg", label: "Geely", pax: "6 pax" },
     { src: "/auto2.jpg", label: "Staria", pax: "10 pax" },
@@ -70,7 +140,12 @@ export default async function MobilityPage({ params }: Props) {
   ))}
 </div>
 
-        <div className="mt-12 space-y-6">
+        {/* Título de rutas */}
+        <h2 className="mt-16 font-display text-2xl font-bold text-jungle-700 md:text-3xl">
+          {t("routesTitle")}
+        </h2>
+
+        <div className="mt-6 space-y-6">
           {useSanity
             ? sanityRoutes.map((route: any, i: number) => {
                 const prices = [
@@ -80,12 +155,16 @@ export default async function MobilityPage({ params }: Props) {
                   route.priceSprinter,
                 ].filter(Boolean);
                 const min = prices.length > 0 ? Math.min(...prices) : null;
-                const name = activeLocale === "en"
-                  ? (route.nameEn || route.nameEs)
-                  : route.nameEs;
-                const desc = activeLocale === "en"
-                  ? (route.descEn || route.descEs)
-                  : route.descEs;
+                const name = pickLocale(activeLocale, {
+                  es: route.nameEs,
+                  en: route.nameEn || null,
+                  pt: route.namePt || null,
+                });
+                const desc = pickLocale(activeLocale, {
+                  es: route.descEs,
+                  en: route.descEn || null,
+                  pt: route.descPt || null,
+                });
 
                 return (
                   <FadeIn key={route.routeId} delay={i * 0.05}>
