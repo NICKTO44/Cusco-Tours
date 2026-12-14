@@ -150,8 +150,10 @@ export default async function ToursPage({ params }: Props) {
     })),
   };
 
+  const [heroMain, heroSub] = t("heroTitle").split("|").map((part: string) => part.trim());
+
   return (
-    <div className="bg-earth-50 py-14 md:py-20">
+    <div className="bg-earth-50 py-10 md:py-14">
       {/* Schema.org */}
       <script
         type="application/ld+json"
@@ -164,17 +166,29 @@ export default async function ToursPage({ params }: Props) {
 
       <div className="mx-auto max-w-6xl px-4">
         <FadeIn>
-          {/* Eyebrow */}
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-jungle-500">
-            {pickLocale(locale, { es: "Cusco, Perú", en: "Cusco, Peru", pt: "Cusco, Peru" })}
-          </p>
-          <h1 className="font-display text-4xl font-bold text-jungle-800 md:text-5xl">
-            {pickLocale(locale, { es: "Tours en Cusco", en: "Tours in Cusco", pt: "Tours em Cusco" })}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-earth-700">{t("pageDesc")}</p>
+          {/* Encabezado centrado: "TÍTULO | SUBTÍTULO" + palabras clave (pedido del cliente) */}
+          <div className="mx-auto max-w-5xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-jungle-600/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-jungle-600">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-500" aria-hidden="true" />
+              {t("pageTitle")}
+            </span>
+
+            <h1 className="mt-4 font-display font-bold leading-[1.08] text-jungle-700">
+              <span className="block text-4xl sm:text-5xl lg:text-[3.6rem]">{heroMain}</span>
+              {heroSub && (
+                <span className="mt-3 block font-sans text-sm font-semibold uppercase tracking-[0.2em] text-gold-600 sm:text-base">
+                  {heroSub}
+                </span>
+              )}
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-4xl text-lg leading-relaxed text-earth-700">
+              {t("heroKeywords")}
+            </p>
+          </div>
         </FadeIn>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {tours.map((tour: any) => (
             <FadeIn key={tour.slug}>
               <TourCard tour={tour} />
