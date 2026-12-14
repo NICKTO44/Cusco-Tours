@@ -4,21 +4,21 @@ import { SITE, whatsappHref } from "@/data/site";
 import { FadeIn } from "@/components/ui/FadeIn";
 import type { Metadata } from "next";
 import { pickLocale } from "@/lib/pickLocale";
+import { localeUrl, seoAlternates } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const base = "https://cuscomasccatour.com";
   const isEs = locale === "es";
   return {
-    title: pickLocale(locale, { es: "Contacto | Mascca Tours Cusco", en: "Contact | Mascca Tours Cusco", pt: "Contato | Mascca Tours Cusco" }),
+    title: { absolute: pickLocale(locale, { es: "Contacto | Mascca Tours Cusco", en: "Contact | Mascca Tours Cusco", pt: "Contato | Mascca Tours Cusco" }) },
     description: pickLocale(locale, {
       es: "Contáctanos por WhatsApp o correo para planear tu viaje a Cusco. Respondemos todos los días, incluso fines de semana.",
       en: "Contact us via WhatsApp or email to plan your Cusco trip. We reply every day, including weekends.",
       pt: "Fale conosco pelo WhatsApp ou e-mail para planejar sua viagem a Cusco. Respondemos todos os dias, inclusive nos fins de semana.",
     }),
-    alternates: { canonical: `${base}/${locale}/contacto` },
+    alternates: seoAlternates(locale, "/contacto"),
   };
 }
 export default async function ContactPage({ params }: Props) {

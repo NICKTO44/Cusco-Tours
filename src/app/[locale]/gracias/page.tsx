@@ -1,9 +1,22 @@
 import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { seoAlternates } from "@/lib/seo";
 import { Link } from "@/i18n/routing";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "thanks" });
+  return {
+    title: t("title"),
+    alternates: seoAlternates(locale, "/gracias"),
+    // Página de confirmación tras reservar: no debe aparecer en Google
+    robots: { index: false, follow: true },
+  };
+}
 
 export default async function ThanksPage({ params }: Props) {
   const { locale } = await params;

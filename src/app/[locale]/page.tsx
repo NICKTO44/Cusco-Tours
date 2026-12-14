@@ -13,6 +13,7 @@ import { getTours } from "@/lib/queries";
 import { TOURS } from "@/data/tours";
 import type { Metadata } from "next";
 import { pickLocale } from "@/lib/pickLocale";
+import { localeUrl, seoAlternates } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const base = "https://cuscomasccatour.com";
   const isEs = locale === "es";
-  const canonical = `${base}/${locale}`;
+  const canonical = localeUrl(locale);
 
   const titleEs = "Cusco Mascca Tours | Agencia de Tours y Movilidad Privada en Cusco, Perú";
   const titleEn = "Cusco Mascca Tours | Tours & Private Transfer Agency in Cusco, Peru";
@@ -72,15 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords,
-    alternates: {
-      canonical,
-      languages: {
-        es: `${base}/es`,
-        en: `${base}/en`,
-        pt: `${base}/pt`,
-        "x-default": `${base}/es`,
-      },
-    },
+    alternates: seoAlternates(locale),
     openGraph: {
       type: "website",
       locale: pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" }),

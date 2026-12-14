@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getTours } from "@/lib/queries";
+import { SEO_LOCALES, languageAlternates, localeUrl } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = "https://cuscomasccatour.com";
-  const locales = ["es", "en", "pt"];
+  const locales = SEO_LOCALES;
   const now = new Date();
 
   // Páginas estáticas
@@ -12,23 +12,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/tours",              priority: 0.9, changeFreq: "weekly"  as const },
     { path: "/movilidad-privada",  priority: 0.9, changeFreq: "monthly" as const },
     { path: "/galeria",            priority: 0.6, changeFreq: "monthly" as const },
-    { path: "/faq",                priority: 0.7, changeFreq: "monthly" as const },
+    { path: "/preguntas-frecuentes", priority: 0.7, changeFreq: "monthly" as const },
+    { path: "/machu-picchu-tips",  priority: 0.6, changeFreq: "monthly" as const },
     { path: "/contacto",           priority: 0.8, changeFreq: "monthly" as const },
     { path: "/reservas",           priority: 0.9, changeFreq: "monthly" as const },
   ];
 
   const staticEntries = locales.flatMap((locale) =>
     staticRoutes.map(({ path, priority, changeFreq }) => ({
-      url: `${base}/${locale}${path}`,
+      url: localeUrl(locale, path),
       lastModified: now,
       changeFrequency: changeFreq,
       priority,
       alternates: {
-        languages: {
-          es: `${base}/es${path}`,
-          en: `${base}/en${path}`,
-          pt: `${base}/pt${path}`,
-        },
+        languages: languageAlternates(path),
       },
     }))
   );
@@ -40,16 +37,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (tours?.length) {
       tourEntries = locales.flatMap((locale) =>
         tours.map((tour: any) => ({
-          url: `${base}/${locale}/tours/${tour.slug}`,
+          url: localeUrl(locale, `/tours/${tour.slug}`),
           lastModified: now,
           changeFrequency: "weekly" as const,
           priority: 0.85,
           alternates: {
-            languages: {
-              es: `${base}/es/tours/${tour.slug}`,
-              en: `${base}/en/tours/${tour.slug}`,
-              pt: `${base}/pt/tours/${tour.slug}`,
-            },
+            languages: languageAlternates(`/tours/${tour.slug}`),
           },
         }))
       );

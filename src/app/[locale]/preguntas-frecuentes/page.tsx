@@ -1,9 +1,26 @@
 import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { seoAlternates } from "@/lib/seo";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "faqPage" });
+  const title = locale === "es"
+    ? "Preguntas frecuentes sobre tours y movilidad en Cusco"
+    : locale === "pt"
+    ? "Perguntas frequentes sobre tours e transporte em Cusco"
+    : "FAQ about tours and private transport in Cusco";
+  return {
+    title,
+    description: `${t("subtitle")} ${t("ctaSubtitle")}`,
+    alternates: seoAlternates(locale, "/preguntas-frecuentes"),
+  };
+}
 
 export default async function FaqPage({ params }: Props) {
   const { locale } = await params;

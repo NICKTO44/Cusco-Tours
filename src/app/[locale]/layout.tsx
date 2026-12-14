@@ -47,10 +47,6 @@ export async function generateMetadata({
     keywords: locale === "es"
       ? ["tours en Cusco", "tours Cusco Perú", "Machu Picchu tour", "Montaña de Colores", "taxi aeropuerto Cusco", "movilidad privada Cusco", "agencia de viajes Cusco", "Valle Sagrado tour"]
       : ["Cusco tours", "Machu Picchu tour Peru", "Rainbow Mountain", "Cusco airport taxi", "private transfer Cusco", "travel agency Cusco Peru"],
-    alternates: {
-      canonical: base,
-      languages: { es: `${base}/es`, en: `${base}/en`, pt: `${base}/pt` },
-    },
     openGraph: {
       type: "website",
       locale: pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" }),

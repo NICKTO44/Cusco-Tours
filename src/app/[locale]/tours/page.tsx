@@ -8,6 +8,7 @@ import { TourCard } from "@/components/tours/TourCard";
 import { FadeIn } from "@/components/ui/FadeIn";
 import type { Metadata } from "next";
 import { pickLocale } from "@/lib/pickLocale";
+import { localeUrl, seoAlternates } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -58,20 +59,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords,
-    alternates: {
-      canonical: `${base}/${locale}/tours`,
-      languages: {
-        es: `${base}/es/tours`,
-        en: `${base}/en/tours`,
-        pt: `${base}/pt/tours`,
-        "x-default": `${base}/es/tours`,
-      },
-    },
+    alternates: seoAlternates(locale, "/tours"),
     openGraph: {
       type: "website",
       locale: pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" }),
       alternateLocale: ["es_PE", "en_US", "pt_BR"].filter((l) => l !== pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" })),
-      url: `${base}/${locale}/tours`,
+      url: localeUrl(locale, "/tours"),
       siteName: "Mascca Tours Cusco",
       title,
       description,
@@ -120,13 +113,13 @@ export default async function ToursPage({ params }: Props) {
         "@type": "ListItem",
         position: 1,
         name: pickLocale(locale, { es: "Inicio", en: "Home", pt: "Início" }),
-        item: `${base}/${locale}`,
+        item: localeUrl(locale),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: pickLocale(locale, { es: "Tours en Cusco", en: "Tours in Cusco", pt: "Tours em Cusco" }),
-        item: `${base}/${locale}/tours`,
+        item: localeUrl(locale, "/tours"),
       },
     ],
   };
@@ -146,7 +139,7 @@ export default async function ToursPage({ params }: Props) {
       "@type": "ListItem",
       position: i + 1,
       name: tour.name,
-      url: `${base}/${locale}/tours/${tour.slug}`,
+      url: localeUrl(locale, `/tours/${tour.slug}`),
     })),
   };
 

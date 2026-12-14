@@ -3,6 +3,7 @@ export const revalidate = 60
 import { setRequestLocale } from "next-intl/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { pickLocale } from "@/lib/pickLocale";
+import { localeUrl, seoAlternates } from "@/lib/seo";
 import {
   MOBILITY_INTRO,
   PRIVATE_ROUTES,
@@ -18,20 +19,19 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const base = "https://cuscomasccatour.com";
   const isEs = locale === "es";
   return {
-    title: pickLocale(locale, {
+    title: { absolute: pickLocale(locale, {
       es: "Taxi VIP y Movilidad Privada en Cusco | Mascca Tours",
       en: "VIP Taxi & Private Transfer Cusco | Mascca Tours",
       pt: "Táxi VIP e Transporte Privado em Cusco | Mascca Tours",
-    }),
+    }) },
     description: pickLocale(locale, {
       es: "Servicio de taxi VIP y movilidad privada en Cusco: aeropuerto, Valle Sagrado, Ollantaytambo y más. Flota propia, 24/7, sin cargos ocultos.",
       en: "VIP taxi and private transfers in Cusco: airport, Sacred Valley, Ollantaytambo and more. Own fleet, 24/7, no hidden fees.",
       pt: "Táxi VIP e traslados privados em Cusco: aeroporto, Vale Sagrado, Ollantaytambo e mais. Frota própria, 24/7, sem taxas ocultas.",
     }),
-    alternates: { canonical: `${base}/${locale}/movilidad-privada` },
+    alternates: seoAlternates(locale, "/movilidad-privada"),
   };
 }
 export default async function MobilityPage({ params }: Props) {

@@ -13,6 +13,7 @@ import type { Metadata } from "next";
 import { QuickBookingWidget } from "@/components/tours/QuickBookingWidget";
 import { ParsedTourDescription } from "@/components/tours/parseTourDescription";
 import { pickLocale } from "@/lib/pickLocale";
+import { localeUrl, seoAlternates } from "@/lib/seo";
 
 // Siempre revalidar — evita que Next.js cachee contenido de Sanity
 export const revalidate = 0;
@@ -71,21 +72,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ];
 
   return {
-    title: `${name} | Mascca Tours Cusco`,
+    title: { absolute: `${name} | Mascca Tours Cusco` },
     description: desc,
     keywords: locale === "es" ? keywordsEs : keywordsEn,
-    alternates: {
-      canonical: `${base}/${locale}/tours/${slug}`,
-      languages: {
-        es: `${base}/es/tours/${slug}`,
-        en: `${base}/en/tours/${slug}`,
-        pt: `${base}/pt/tours/${slug}`,
-      },
-    },
+    alternates: seoAlternates(locale, `/tours/${slug}`),
     openGraph: {
       type: "website",
       locale: pickLocale(locale, { es: "es_PE", en: "en_US", pt: "pt_BR" }),
-      url: `${base}/${locale}/tours/${slug}`,
+      url: localeUrl(locale, `/tours/${slug}`),
       siteName: "Mascca Tours Cusco",
       title: `${name} | Mascca Tours Cusco`,
       description: desc,
@@ -425,6 +419,7 @@ export default async function TourDetailPage({ params }: Props) {
         price={tour.priceUsd ?? 0}
         duration={durationISO}
         slug={slug}
+        url={localeUrl(locale, `/tours/${slug}`)}
         includes={includesList}
       />
 

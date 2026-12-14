@@ -1,10 +1,22 @@
 import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { seoAlternates } from "@/lib/seo";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 const tipKeys = ["tickets", "hydrate", "layers", "cash"] as const;
 
 type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "tips" });
+  return {
+    title: t("title"),
+    description: `${t("subtitle")} ${t("items.tickets.body")} ${t("items.hydrate.body")}`,
+    alternates: seoAlternates(locale, "/machu-picchu-tips"),
+  };
+}
 
 export default async function TipsPage({ params }: Props) {
   const { locale } = await params;

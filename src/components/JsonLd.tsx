@@ -113,6 +113,8 @@ type TourSchemaProps = {
   price: number;
   duration: string; // e.g. "PT8H"
   slug: string;
+  /** URL pública del tour en el idioma actual */
+  url?: string;
   includes?: string[];
 };
 
@@ -123,9 +125,11 @@ export function TourJsonLd({
   price,
   duration,
   slug,
+  url,
   includes = [],
 }: TourSchemaProps) {
   const base = "https://cuscomasccatour.com";
+  const tourUrl = url ?? `${base}/tours/${slug}`;
 
   const schema = {
     "@context": "https://schema.org",
@@ -133,7 +137,7 @@ export function TourJsonLd({
     name,
     description,
     image,
-    url: `${base}/es/tours/${slug}`,
+    url: tourUrl,
     touristType: ["Adventure", "Nature", "Cultural"],
     provider: {
       "@type": "TravelAgency",
@@ -147,7 +151,7 @@ export function TourJsonLd({
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       validFrom: new Date().toISOString().split("T")[0],
-      url: `${base}/es/tours/${slug}`,
+      url: tourUrl,
     },
     itinerary: {
       "@type": "ItemList",
